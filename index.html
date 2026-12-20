@@ -220,7 +220,7 @@ footer{margin-top:26px;text-align:left;border-top:1px solid #1d1d1d;padding-top:
 <div class="page">
 <div class="main">
 <div class="top-bar">
-  <a class="icon-btn loader-link" href="game/loader.html" download="veyra-loader.html">Download loader <span aria-hidden="true">↓</span></a>
+  <a class="icon-btn loader-link" id="download-loader" href="https://raw.githubusercontent.com/aetheris0/veyra.cc/main/loader.html">Download loader <span aria-hidden="true">↓</span></a>
 </div>
 <header>
 <img class="brand-mark" src="https://raw.githubusercontent.com/aetheris0/veyra.cc/main/logo.png" alt="Veyra logo" onerror="this.style.display='none'">
@@ -263,7 +263,7 @@ footer{margin-top:26px;text-align:left;border-top:1px solid #1d1d1d;padding-top:
 <a href="game/clgoogledino.html" class="card"><div class="card-icon">G</div><h2>google dino cheats</h2><p>Classic Chrome T-Rex runner.</p><span class="card-cta">Play →</span></a>
 <a href="game/level-67.html" class="card"><div class="card-icon">L</div><h2>level 67 (gd copy)</h2><p>Geometry Dash inspired platformer.</p><span class="card-cta">Play →</span></a>
 <a href="game/clfruitninja.html" class="card"><div class="card-icon">F</div><h2>fruit ninja</h2><p>Slice fruit, keep the combo.</p><span class="card-cta">Play →</span></a>
-<a href="game/clgdlite.html" class="card"><div class="card-icon">D</div><h2>geometry dash lite</h2><p>Lightweight GD with tight timing.</p><span class="card-cta">Play →</span></a>
+
 <a href="game/clgeometrydashscratch.html" class="card"><div class="card-icon">S</div><h2>geometry dash scratch</h2><p>GD recreated in Scratch.</p><span class="card-cta">Play →</span></a>
 <a href="game/Geometry%20Dash.html" class="card"><div class="card-icon">G</div><h2>geometry dash</h2><p>Jump and fly through levels.</p><span class="card-cta">Play →</span></a>
 <a href="game/color%20rush.html" class="card"><div class="card-icon">C</div><h2>color rush</h2><p>Fast color matching challenge.</p><span class="card-cta">Play →</span></a>
@@ -566,6 +566,36 @@ updateMem();setInterval(updateMem,2000);
    else if(e.key==='Escape'){expression='';paint()}
  });
 })();
+
+(function(){
+  var button=document.getElementById('download-loader');
+  if(!button)return;
+  button.addEventListener('click',async function(e){
+    e.preventDefault();
+    var original=button.innerHTML;
+    button.style.pointerEvents='none';
+    button.innerHTML='Preparing download…';
+    try{
+      var response=await fetch('https://raw.githubusercontent.com/aetheris0/veyra.cc/main/loader.html',{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      var blob=await response.blob();
+      var url=URL.createObjectURL(blob);
+      var link=document.createElement('a');
+      link.href=url;
+      link.download='loader.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    }catch(error){
+      window.open('https://raw.githubusercontent.com/aetheris0/veyra.cc/main/loader.html','_blank','noopener');
+    }finally{
+      button.innerHTML=original;
+      button.style.pointerEvents='';
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
